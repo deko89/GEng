@@ -69,6 +69,13 @@ class Points : public vector<Pos>
 			Val taper = 0; ///< Коэф. заострения. 1 - нет, 0 - максимальное.
 			Os osMain; ///< Основная ось, вдоль которой идёт заострение.
 			Taper(Val taper, Os osMain = osX);
+
+			/// @brief Расчёт коэффициента заострения.
+			/// @param[in] pos - текущее положение по длине.
+			/// @param[in] len - общая длина.
+			/// @return Коэффициент заострения.
+			Val CalcCoef(Val pos, Val len) const;
+
 			virtual void Set(Points::Data& pData) override;
 		};
 

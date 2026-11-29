@@ -46,6 +46,12 @@ void Points::Modifs::Rotate::Set(Points::Data& pData)
 Points::Modifs::Taper::Taper(Val taper, Os osMain) :
 	taper(taper), osMain(osMain)
 {}
+Val Points::Modifs::Taper::CalcCoef(Val pos, Val len) const
+{
+	Val x = pos / len; // Пройденная дистанция (коэф.).
+	Val maxDeltaTaper = 1 - taper; // На сколько всего уменьшается.
+	return 1 - x * maxDeltaTaper;
+}
 void Points::Modifs::Taper::Set(Points::Data& pData)
 {
 	pData.aPoint->Taper(taper, pData.sz[osMain], osMain);
