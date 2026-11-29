@@ -8,10 +8,11 @@ namespace GEng
 // ModelTrunk ////////////////////////////////////////////////////////
 ValN ModelTrunk::nSgmLen = 30;
 ValN ModelTrunk::nSgmD = nSgmLen * pi;
+const size_t iModifTaper = 0; // Позиция Modifs::Taper.
 const size_t iModifSpline = 1; // Позиция Modifs::Spline.
 ModelTrunk::ModelTrunk(const vector<Pos>& aKey)
 {
-	modif.Make<Modifs::Taper>(0.008 / d);
+	modif.Make<Modifs::Taper>(0.005 / d);
 	modif.Make<Modifs::Spline>(aKey); // Соответствует iModifSpline.
 	Update();
 }
@@ -40,6 +41,10 @@ SplineCalc& ModelTrunk::GetSpline()
 	Modifs::Spline* s = dynamic_cast<Modifs::Spline*>( modif[iModifSpline] );
 	assert(s);
 	return s->spline;
+}
+Val ModelTrunk::GetD(Val pos) const
+{
+	return ModelCylinder::GetD(pos, iModifTaper);
 }
 // ModelTree /////////////////////////////////////////////////////////
 

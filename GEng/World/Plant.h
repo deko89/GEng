@@ -17,6 +17,7 @@ class ModelTrunk : public ModelCylinder
 	ModelTrunk(const vector<Pos>& aKey);
 	void Update(); ///< Обновить модель (применить новые данные).
 	SplineCalc& GetSpline();
+	Val GetD(Val pos) const; ///< Получить диаметр в позиции (по длине).
 };
 
 class ModelTree : public Model
