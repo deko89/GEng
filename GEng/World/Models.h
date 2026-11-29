@@ -92,6 +92,11 @@ class ModelCylinder : public ModelStd
 	ModelCylinder(Val d, Val len, ValN sgmC, ValN sgmL, bool bCloseB = 1, bool bCloseE = 1);
 	void Update(); ///< Обновить модель (применить параметры, модификаторы).
 protected:
+	/// @brief Получить диаметр в позиции.
+	/// @param[in] pos - позиция по длине.
+	/// @param[in] indTaper - индекс модификатора заострения в modif.
+	/// @return Диаметр.
+	Val GetD(Val pos, size_t indTaper) const;
 };
 
 /// Модели.

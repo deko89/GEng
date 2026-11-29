@@ -207,6 +207,12 @@ void ModelCylinder::Update()
 
     ModelStd::Make(mesh, plTex);
 }
+Val ModelCylinder::GetD(Val pos, size_t indTaper) const
+{
+	const auto* t = dynamic_cast<const Modifs::Taper*>( modif[indTaper] );
+	assert(t);
+	return d * t->CalcCoef(pos, len);
+}
 // Models ////////////////////////////////////////////////////////////
 void Models::Save(pugi::xml_node ndModels)
 {	using namespace pugi;
