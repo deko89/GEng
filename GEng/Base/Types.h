@@ -72,8 +72,8 @@ class Points : public vector<Pos>
 			virtual void Set(Points::Data& pData) override;
 		};
 
-		/*	@brief Сплайн - плавная кривая линия.
-			Строится из цилиндра идущего по оси X. */
+		///	@brief Сплайн - плавная кривая линия.
+		///	Строится из цилиндра идущего по оси X.
 		struct Spline : public Modif
 		{
 			SplineCalc spline;
