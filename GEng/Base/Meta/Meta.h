@@ -81,7 +81,7 @@ struct ValApprox
 	ValApprox(Val v, Ratio r) : val(v), spread(std::fabs(v * r.r)) {}
 	/// Случайное число в диапазоне val ± spread.
 	template<typename Gen>
-	Val Rand(Gen& gen) const;
+	Val RandomVal(Gen& gen) const;
 };
 
 /// Цвет.

@@ -7,12 +7,12 @@ namespace GEng
 {
 
 template<typename Gen>
-Val ValApprox::Rand(Gen& gen) const
+Val ValApprox::RandomVal(Gen& gen) const
 {
 	std::uniform_real_distribution<Val> d(-spread, spread);
 	return val + d(gen);
 }
-template Val ValApprox::Rand(std::mt19937&) const;
+template Val ValApprox::RandomVal(std::mt19937&) const;
 
 bool Rect2::IsIntersect(Ray2 ray) const
 {
