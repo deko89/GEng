@@ -114,7 +114,7 @@ struct SplineCalc
 	bool IsCalc() const;
 	void Calc();			///< Рассчитать необходимые общие параметры.
 	Val GetLen();			///< Длина - сумма расстояний между ключевыми.
-	/** @brief Получить позицию.
+	/** @brief Получить позицию (и направление).
 		@details Общая идея. Вдоль оси (X) есть цилиндр для сплайна.
 1. Сперва рассчитываются позиция центральной линии сплайна.
 2. Затем смещения вершин цилиндра. Сегмент цилиндра (кольцо) поворачивается под
@@ -123,8 +123,11 @@ struct SplineCalc
 3. Длина цилиндра и сплайна (GetLen) должны совпадать.
 		@note Для эффективности важно подряд передавать одинаковые vert.(x).
 		@param[in,out] vert - начальная позиция цилиндра на оси (X).
-			В неё же запишется конечная позиция сплайна. */
+			В неё же запишется конечная позиция сплайна.
+		@param[out] dir - единичное направление сплайна в позиции.
+		@param[out] normal - единичная нормаль сплайна в позиции. */
 	void CalcPos(Pos& vert);
+	void CalcPos(Pos& vert, Vec3& dir, Vec3& normal);
 private:
 	vector<KeySpline> aKey;	///< Ключевые точки.
 	Val len = 0;			///< Длина всего сплайна.
@@ -132,7 +135,7 @@ private:
 	Val x = vNaN;			///< Текущая позиция на сплайне 0..len.
 	Val w;					///< Позиция в текущем отрезке 0..1.
 	Pos vCenter;			///< Координаты текущей позиции.
-	Vec3 vOy, vOz;			///< Оси ориентации в текущей позиции.
+	Vec3 vOx, vOy, vOz;		///< Оси ориентации в текущей позиции.
 	void CalcDer();			///< Рассчитать производные.
 	bool SelectLine();		///< Установить подходящий отрезок для значения x.
 	/// Получить коэффициенты текущего отрезка для оси os.
@@ -243,7 +246,6 @@ void SplineCalc::CalcPos(Pos& vert)
 					r6 = -6*w2 + 6*w,
 					r7 = 3*w2 - 4*w + 1,
 					r8 = 3*w2 - 2*w;
-		Vec3 vOx;
 		// 1.1. По осям X, Y, Z.
 		for (OsType os = osX; os <= osZ; ++os)
 		{
@@ -270,6 +272,12 @@ void SplineCalc::CalcPos(Pos& vert)
 	if (bPrint) std::cout << "	vXy = " << vXy << "; vXz = " << vXz << std::endl;
 	vert = vCenter + vXy + vXz;
 	if (bPrint) std::cout << "	vert (end) = " << vert << std::endl;
+}
+void SplineCalc::CalcPos(Pos& vert, Vec3& dir, Vec3& normal)
+{
+	CalcPos(vert);
+	dir = vOx;
+	normal = vOy;
 }
 void SplineCalc::CalcDer()
 {
