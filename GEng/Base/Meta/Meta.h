@@ -141,6 +141,13 @@ typedef glm::mat3 Mat3;		///< Матрица 3х3.
 typedef glm::mat4 Mat4;		///< Матрица 4х4.
 typedef glm::vec3::length_type OsType;	///< Тип индекса оси (X, Y, Z).
 
+/// Ориентация.
+struct Orientation
+{	Vec3 dir;	///< Направление (x, касательная).
+	Vec3 left;	///< Влево (y, бинормаль).
+	Vec3 up;	///< Вверх (z, нормаль).
+};
+
 std::ostream& operator<<(std::ostream& os, const Vec2& v);
 std::ostream& operator<<(std::ostream& os, const Vec3& v);
 std::ostream& operator<<(std::ostream& os, const Vec4& v);

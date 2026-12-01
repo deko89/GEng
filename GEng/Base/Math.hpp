@@ -127,7 +127,8 @@ struct SplineCalc
 		@param[out] dir - единичное направление сплайна в позиции.
 		@param[out] normal - единичная нормаль сплайна в позиции. */
 	void CalcPos(Pos& vert);
-	void CalcPos(Pos& vert, Vec3& dir, Vec3& normal);
+	/// Получить ориентацию (нормализованную) в последней рассчитанной позиции.
+	const Orientation& GetOrientation() const {return orient;}
 private:
 	vector<KeySpline> aKey;	///< Ключевые точки.
 	Val len = 0;			///< Длина всего сплайна.
@@ -135,7 +136,7 @@ private:
 	Val x = vNaN;			///< Текущая позиция на сплайне 0..len.
 	Val w;					///< Позиция в текущем отрезке 0..1.
 	Pos vCenter;			///< Координаты текущей позиции.
-	Vec3 vOx, vOy, vOz;		///< Оси ориентации в текущей позиции.
+	Orientation orient;		///< Ориентация, нормализованная.
 	void CalcDer();			///< Рассчитать производные.
 	bool SelectLine();		///< Установить подходящий отрезок для значения x.
 	/// Получить коэффициенты текущего отрезка для оси os.
@@ -254,30 +255,23 @@ void SplineCalc::CalcPos(Pos& vert)
 			// Центр цилиндра.
 			vCenter[os]	= c.k0 * r1 + c.k1 * r2 + c.d0 * r3 + c.d1 * r4;
 			// Производная (за весь отрезок сплайна, по сути дельта).
-			vOx[os]		= c.k0 * r5 + c.k1 * r6 + c.d0 * r7 + c.d1 * r8;
+			orient.dir[os]		= c.k0 * r5 + c.k1 * r6 + c.d0 * r7 + c.d1 * r8;
 		}
 		if (bPrint) std::cout << "	vCenter = " << vCenter << std::endl;
 		// 2. Смещение на позицию вершины цилиндра (согласно направлению сплайна).
 		// 2.1. Нахождение оси X`.
-		vOx = Normalize(vOx);
+		orient.dir = Normalize(orient.dir);
 		// 2.2. Нахождение оси Y`.
-		vOy = CalcBinormal(aKey[iKey].b, aKey[iKey].t, vOx);
+		orient.left = CalcBinormal(aKey[iKey].b, aKey[iKey].t, orient.dir);
 		// 2.3. Нахождение оси Z`.
-		vOz = Normalize(glm::cross(vOx, vOy));
-		if (bPrint) std::cout << "	vOx = " << vOx << "; vOy = " << vOy << "; vOz = " << vOz << std::endl;
+		orient.up = Normalize(glm::cross(orient.dir, orient.left));
 	}
 	// 2.4. Получение искомого вектора.
-	Vec3 vXy(vOy * vert.y); // Вектор смещения по оси Y`.
-	Vec3 vXz(vOz * vert.z); // Вектор смещения по оси Z`.
+	Vec3 vXy(orient.left * vert.y); // Вектор смещения по оси Y`.
+	Vec3 vXz(orient.up * vert.z); // Вектор смещения по оси Z`.
 	if (bPrint) std::cout << "	vXy = " << vXy << "; vXz = " << vXz << std::endl;
 	vert = vCenter + vXy + vXz;
 	if (bPrint) std::cout << "	vert (end) = " << vert << std::endl;
-}
-void SplineCalc::CalcPos(Pos& vert, Vec3& dir, Vec3& normal)
-{
-	CalcPos(vert);
-	dir = vOx;
-	normal = vOy;
 }
 void SplineCalc::CalcDer()
 {
