@@ -146,6 +146,8 @@ struct Orientation
 {	Vec3 dir;	///< Направление (x, касательная).
 	Vec3 left;	///< Влево (y, бинормаль).
 	Vec3 up;	///< Вверх (z, нормаль).
+	void Yaw(Val angle);	///< Поворот влево/вправо (вращение вокруг оси up).
+	void Pitch(Val angle);	///< Наклон (вращение вокруг оси left).
 };
 
 std::ostream& operator<<(std::ostream& os, const Vec2& v);

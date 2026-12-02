@@ -1,6 +1,8 @@
 #include "Meta.h"
 #include <random>
+#include <glm/gtc/quaternion.hpp>
 #define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/quaternion.hpp>
 #include "glm/gtx/string_cast.hpp"
 
 namespace GEng
@@ -44,6 +46,19 @@ bool Rect2::IsIntersect(Ray2 ray) const
 	if (yRayL < b.y && yRayR > b.y ||
 		yRayL > b.y && yRayR < b.y) return true;
 	return false;
+}
+// Orientation ///////////////////////////////////////////////////////
+void Orientation::Yaw(Val angle)
+{
+	glm::quat q(angle, up);
+	dir = glm::rotate(q, dir);
+	left = glm::rotate(q, left);
+}
+void Orientation::Pitch(Val angle)
+{
+	glm::quat q(angle, left);
+	dir = glm::rotate(q, dir);
+	up = glm::rotate(q, up);
 }
 
 std::ostream& operator<<(std::ostream& os, const Vec2& v)
