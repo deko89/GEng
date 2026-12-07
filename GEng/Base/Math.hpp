@@ -128,7 +128,7 @@ struct SplineCalc
 		@param[out] normal - единичная нормаль сплайна в позиции. */
 	void CalcPos(Pos& vert);
 	/// Получить ориентацию (нормализованную) в последней рассчитанной позиции.
-	const Orientation& GetOrientation() const {return orient;}
+	const Orientation& GetOrient() const {return orient;}
 private:
 	vector<KeySpline> aKey;	///< Ключевые точки.
 	Val len = 0;			///< Длина всего сплайна.
