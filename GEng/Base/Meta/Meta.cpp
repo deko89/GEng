@@ -2,6 +2,7 @@
 #include <random>
 #include <glm/gtc/quaternion.hpp>
 #define GLM_ENABLE_EXPERIMENTAL
+#include "glm/gtx/rotate_vector.hpp"
 #include <glm/gtx/quaternion.hpp>
 #include "glm/gtx/string_cast.hpp"
 
@@ -58,6 +59,24 @@ void Orientation::Pitch(Val angle)
 {
 	glm::quat q(angle, left);
 	dir = glm::rotate(q, dir);
+	up = glm::rotate(q, up);
+}
+void Orientation::SetPitch(Val angle)
+{
+	// Проекция dir на плоскость xy.
+	Vec3 horiz(dir.x, dir.y, 0);
+	if (horiz.x == 0 && horiz.y == 0)
+		horiz = Vec3(1, 0, 0);
+	else
+		horiz = glm::normalize(horiz);
+
+	// Ось вращения. Перпендикулярна dir (horiz + 90°).
+	Vec3 axis(-horiz.y, horiz.x, 0);
+
+	Vec3 dirNew = glm::rotate(horiz, angle, axis);
+	glm::quat q = glm::rotation(dir, dirNew);
+	dir = dirNew;
+	left = glm::rotate(q, left);
 	up = glm::rotate(q, up);
 }
 
