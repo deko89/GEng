@@ -70,8 +70,8 @@ void Orientation::SetPitch(Val angle)
 	else
 		horiz = glm::normalize(horiz);
 
-	// Ось вращения. Перпендикулярна dir (horiz + 90°).
-	Vec3 axis(-horiz.y, horiz.x, 0);
+	// Ось вращения. Перпендикулярна dir (horiz - 90°).
+	Vec3 axis(horiz.y, -horiz.x, 0);
 
 	Vec3 dirNew = glm::rotate(horiz, angle, axis);
 	glm::quat q = glm::rotation(dir, dirNew);
