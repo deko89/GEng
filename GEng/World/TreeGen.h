@@ -3,7 +3,7 @@
 
 #include <random>
 #include "GEng/Base/Meta/Meta.h"
-#include "GEng/GEng.h"
+#include "GEng/World/Shapes.h"
 #include "GEng/World/Plant.h"
 
 using namespace GEng;

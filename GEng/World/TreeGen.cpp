@@ -4,6 +4,7 @@
 #define GLM_ENABLE_EXPERIMENTAL
 #include "glm/gtx/rotate_vector.hpp"
 #include "GEng/View/Wnd/Dialog/DlgFile.h"
+#include "GEng/GEng.h"
 
 namespace GEng
 {
