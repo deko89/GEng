@@ -147,6 +147,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 	SplineCalc& splineTrunk = modTrunk.GetSpline();
 	const Val trunkLen = modTrunk.len;
 
+	bool even;
 	Val x = trunkLen * branchStart.RandomVal(gen);
 	while (x < trunkLen && modTrunk.GetD(x) > minDiameterBranchStart)
 	{
@@ -156,7 +157,8 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 		Orientation orient = splineTrunk.GetOrient();
 
 		// Направление подветки.
-		orient.Yaw( branchDeviationAngle.RandomVal(gen) );
+		const Val dev = branchDeviationAngle.RandomVal(gen); // Угол отклонения.
+		orient.Yaw(even? dev: -dev);
 		orient.SetPitch( branchAngle.RandomVal(gen) );
 
 		const Val lenChild = ValApprox(trunkLen - x, Ratio{spreadBase}).RandomVal(gen);
@@ -166,6 +168,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 			bendRate * branchBendRateMultiplier.RandomVal(gen));
 
 		x += trunkLen * branchStep.RandomVal(gen);
+		even = !even;
 	}
 }
 
