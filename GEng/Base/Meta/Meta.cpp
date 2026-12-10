@@ -51,13 +51,13 @@ bool Rect2::IsIntersect(Ray2 ray) const
 // Orientation ///////////////////////////////////////////////////////
 void Orientation::Yaw(Val angle)
 {
-	glm::quat q(angle, up);
+	glm::quat q = glm::angleAxis(angle, up);
 	dir = glm::rotate(q, dir);
 	left = glm::rotate(q, left);
 }
 void Orientation::Pitch(Val angle)
 {
-	glm::quat q(angle, left);
+	glm::quat q = glm::angleAxis(angle, left);
 	dir = glm::rotate(q, dir);
 	up = glm::rotate(q, up);
 }
