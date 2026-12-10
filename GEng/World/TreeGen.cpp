@@ -139,8 +139,33 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 	}
 
 	// 4. Создание ветки.
-	ModelTrunk& modBranch = tree->GetModels().Make<ModelTrunk>(aKey);
-	modBranch.SetTexture(texBark);
+	ModelTrunk& modTrunk = tree->GetModels().Make<ModelTrunk>(aKey);
+	modTrunk.SetTexture(texBark);
+
+	// 5. Создание подветок.
+	SplineCalc& splineTrunk = modTrunk.GetSpline();
+	const Val trunkLen = modTrunk.len;
+
+	Val x = trunkLen * branchStart.RandomVal(gen);
+	while (x < trunkLen && modTrunk.GetD(x) > minDiameterBranchStart)
+	{
+		// Позиция и ориентация вдоль родительской ветви.
+		Pos pos{x, 0, 0};
+		splineTrunk.CalcPos(pos);
+		Orientation orient = splineTrunk.GetOrient();
+
+		// Направление подветки.
+		orient.Yaw( branchDeviationAngle.RandomVal(gen) );
+		orient.SetPitch( branchAngle.RandomVal(gen) );
+
+		const Val lenChild = ValApprox(trunkLen - x, Ratio{spreadBase}).RandomVal(gen);
+
+		MakeBranch(pos, orient, lenChild,
+			bendAmplitude * branchAmplitudeMultiplier.RandomVal(gen),
+			bendRate * branchBendRateMultiplier.RandomVal(gen));
+
+		x += trunkLen * branchStep.RandomVal(gen);
+	}
 }
 
 }
