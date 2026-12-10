@@ -15,13 +15,13 @@ class TreeGen
 {	public:
 	static constexpr Val spreadBase = 0.3;
 	static constexpr Val minDiameterBranch = 0.005;					///< Минимальный диаметр веток, м.
-	static constexpr Val minDiameterBranchStart = 0.015;			///< Минимальный диаметр для начала подветок, м.
-	ValApprox branchStart{0.2, 0.1};								///< Начало подветок, доля длины.
-	ValApprox branchStep{0.2, Ratio{spreadBase}};					///< Шаг между подветками, доля длины.
+	static constexpr Val minDiameterBranchStart = 0.010;			///< Минимальный диаметр для начала подветок, м.
+	ValApprox branchStart{0.15, 0.05};								///< Начало подветок, доля длины.
+	ValApprox branchStep{0.1, 0.05};								///< Шаг между подветками, доля длины.
 	ValApprox branchAngle{pi4 * 0.5, pi4 * 0.5};					///< Наклон ветки (вниз/вверх), рад.
 	ValApprox branchDeviationAngle{pi4 * 0.9, pi4 * 0.5};			///< Отклонение подветки от родителя, рад.
-	ValApprox branchAmplitudeMultiplier{1.3, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
-	ValApprox branchBendRateMultiplier{1.30, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.
+	ValApprox branchAmplitudeMultiplier{1.35, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
+	ValApprox branchBendRateMultiplier{1.35, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.
 	static Menu* CreateMenu();
 	void Load();
     void Load(const std::filesystem::path& path);
