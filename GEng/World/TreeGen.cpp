@@ -161,7 +161,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 		orient.Yaw(even? dev: -dev);
 		orient.SetPitch( branchAngle.RandomVal(gen) );
 
-		const Val lenChild = ValApprox(trunkLen - x, Ratio{spreadBase}).RandomVal(gen);
+		const Val lenChild = ValApprox((trunkLen - x) * 0.75, Ratio{0.15}).RandomVal(gen);
 
 		MakeBranch(pos, orient, lenChild,
 			bendAmplitude * branchAmplitudeMultiplier.RandomVal(gen),
