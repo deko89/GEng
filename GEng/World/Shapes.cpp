@@ -111,5 +111,15 @@ void Shapes::Draw() const
 	for (Shape* s : *this)
 		s->Draw();
 }
+// Form //////////////////////////////////////////////////////////////
+void Form::Draw() const
+{
+	ImGui::Begin(name.c_str(), NULL,
+		ImGuiWindowFlags_AlwaysAutoResize |
+		ImGuiWindowFlags_NoFocusOnAppearing |
+		0);
+	shapes.Draw();
+	ImGui::End();
+}
 
 }

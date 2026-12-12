@@ -64,19 +64,20 @@ private:
 	std::vector<Fold> aFold;
 };
 
-/// Окно.
-class ShWnd : public Shape
-{	public:
-	Str name;							///< Имя.
-	void Draw() const override;
-};
-
 /// 2д фигуры.
 class Shapes : public MassivPtr<Shape>
 {	public:
 	typedef MassivPtr<Shape> Base;
 	void LoadSvg(FilePath path); ///< Загрузить из svg файла.
 	void Draw() const;
+};
+
+/// Форма/окно.
+class Form : public Shape
+{	public:
+	Str name;							///< Имя.
+	Shapes shapes;
+	void Draw() const override;
 };
 
 }
