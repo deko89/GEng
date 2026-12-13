@@ -23,6 +23,7 @@ class TreeGen
 	ValApprox branchAmplitudeMultiplier{1.35, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
 	ValApprox branchBendRateMultiplier{1.35, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.
 	static Menu* CreateMenu();
+	void Init(Shapes& shapes);
 	void Load();
     void Load(const std::filesystem::path& path);
     void Save();

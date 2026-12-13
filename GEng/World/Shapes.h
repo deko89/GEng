@@ -18,6 +18,12 @@ class Shape
 	virtual void Draw() const = 0;	///< Рисование.
 };
 
+/// Выравниватель - расположение элемента на той же строке.
+class SameLine : public Shape
+{	public:
+	virtual void Draw() const override;
+};
+
 /// Линия.
 class Line : public Shape
 {	public:
@@ -34,6 +40,33 @@ class Line : public Shape
 class ShPath : public Shape, public Svg::ShapePath
 {	public:
 	Svg::ShapeStyle style;
+	virtual void Draw() const override;
+};
+
+/// Текстовое поле.
+class TextBox : public Shape
+{	public:
+	Str text;
+	TextBox(StrR text) : text(text) {}
+	virtual void Draw() const override;
+};
+
+/// Поле для ValApprox.
+class ValApproxBox : public Shape
+{	public:
+	ValApprox& v;
+	Str text;
+	bool positive = 0;	///< Только положительное число.
+	ValApproxBox(ValApprox& v, StrR text, bool positive = 0);
+	virtual void Draw() const override;
+};
+
+/// Кнопка.
+class Button : public Shape
+{	public:
+	Str text;
+	std::function<void()> action;	///< Действие при нажатии.
+	Button(StrR text) : text(text) {}
 	virtual void Draw() const override;
 };
 
@@ -77,6 +110,7 @@ class Form : public Shape
 {	public:
 	Str name;							///< Имя.
 	Shapes shapes;
+	Form(StrR name) : name(name) {}
 	void Draw() const override;
 };
 

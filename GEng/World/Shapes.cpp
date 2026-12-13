@@ -1,6 +1,8 @@
 #include "Shapes.h"
 #include "imgui.h"
 
+const ImGuiDataType ValIdImGui = ImGuiDataType_Float;	///< Код типа чисел (для ImGui).
+
 namespace GEng
 {
 
@@ -14,6 +16,11 @@ Vec2 ToGlobC(const Vec2& p)
 	return gViewBegPos + p;
 }
 
+// SameLine //////////////////////////////////////////////////////////
+void SameLine::Draw() const
+{
+	ImGui::SameLine();
+}
 // Line //////////////////////////////////////////////////////////////
 void Line::Draw() const
 {
@@ -81,6 +88,30 @@ void Menu::Fold::Draw() const
 		}
         ImGui::EndMenu();
     }
+}
+// TextBox ///////////////////////////////////////////////////////////
+void TextBox::Draw() const
+{
+	ImGui::Text( "%s", text.c_str() );
+}
+// ValApproxBox //////////////////////////////////////////////////////
+ValApproxBox::ValApproxBox(ValApprox& v, StrR text, bool positive) :
+	v(v), text(text), positive(positive)
+{}
+void ValApproxBox::Draw() const
+{
+	const Val step = 0.01, stepFast = 0.1;
+	ImGui::InputScalarN(text.c_str(), ValIdImGui, &v.val, 2, &step, &stepFast);
+	if (v.spread < 0)
+		v.spread = 0;
+	if (positive && v.val < v.spread)
+		v.val = v.spread;
+}
+// Button ////////////////////////////////////////////////////////////
+void Button::Draw() const
+{
+	if ( ImGui::Button( text.c_str() ) )
+		action();
 }
 // Shapes ////////////////////////////////////////////////////////////
 void Shapes::LoadSvg(FilePath path)

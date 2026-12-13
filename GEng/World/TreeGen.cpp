@@ -12,6 +12,56 @@ namespace GEng
 TreeGen treeGen;
 TreeGen& GetTreeGen() {return treeGen;}
 
+void TreeGen::Init(Shapes& shapes)
+{
+	Form& form = shapes.Make<Form>(_("Параметры"));
+
+	form.shapes.Make<TextBox>(_("Параметр"));
+	form.shapes.Make<SameLine>();
+	form.shapes.Make<TextBox>(_("\t\t\t\t\tРазброс"));
+
+	ValApproxBox* v;
+
+	v = new ValApproxBox(
+		branchStart,
+		_("Начало веток, доля длины"),
+		true);
+	form.shapes.push_back(v);
+
+	v = new ValApproxBox(
+		branchStep,
+		_("Шаг между ветками, доля длины"),
+		true);
+	form.shapes.push_back(v);
+
+	v = new ValApproxBox(
+		branchAngle,
+		_("Наклон ветки (вниз/вверх), рад"),
+		false);
+	form.shapes.push_back(v);
+
+	v = new ValApproxBox(
+		branchDeviationAngle,
+		_("Отклонение ветки от родителя, рад"),
+		true);
+	form.shapes.push_back(v);
+
+	v = new ValApproxBox(
+		branchAmplitudeMultiplier,
+		_("Множитель амплитуды изгиба на следующем уровне"),
+		true);
+	form.shapes.push_back(v);
+
+	v = new ValApproxBox(
+		branchBendRateMultiplier,
+		_("Множитель частоты изгиба на следующем уровне"),
+		true);
+	form.shapes.push_back(v);
+
+	Button& btn = form.shapes.Make<Button>(_("Создать"));
+	btn.action = [this]() {Generate();};
+}
+
 void TreeGen::Load()
 {
 	DlgFile d{.path = path, .filter = "xml"};
