@@ -23,7 +23,7 @@ void ModelTrunk::Update()
 	d = rD * len;
 	sgmL = len * nSgmLen;
 	sgmC = d * nSgmD;
-	if (sgmC < 2) sgmC = 2;
+	if (sgmC < 3) sgmC = 3;
 
 	if (logLvl >= LogDebug)
 		std::cout	<< "ModelTrunk::Update:"
