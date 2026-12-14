@@ -11,7 +11,7 @@ class ModelTrunk : public ModelCylinder
 {	public:
 	static ValN	nSgmLen,	///< Число сегментов на 1 м длины.
 				nSgmD;		///< Число сегментов на 1 м диаметра.
-	Val rD = 0.04;			///< Коэффициент диаметра на 1 м длины.
+	Val kD = 0.04;			///< Коэффициент диаметра на 1 м длины.
 	/** Конструктор.
 		param[in] aKey - ключевые точки (через которые проходит). */
 	ModelTrunk(const vector<Pos>& aKey);

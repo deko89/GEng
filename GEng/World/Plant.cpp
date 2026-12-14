@@ -20,7 +20,7 @@ void ModelTrunk::Update()
 {
 	// Расчёт данных.
 	len = GetSpline().GetLen();
-	d = rD * len;
+	d = kD * len;
 	sgmL = len * nSgmLen;
 	sgmC = d * nSgmD;
 	if (sgmC < 3) sgmC = 3;
