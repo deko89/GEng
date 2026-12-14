@@ -47,6 +47,12 @@ void TreeGen::Init(Shapes& shapes)
 	form.shapes.push_back(v);
 
 	v = new ValApproxBox(
+		branchKD,
+		_("Диаметр ветки на 1 м длины, м"),
+		true);
+	form.shapes.push_back(v);
+
+	v = new ValApproxBox(
 		branchAmplitudeMultiplier,
 		_("Множитель амплитуды изгиба на следующем уровне"),
 		true);
@@ -106,7 +112,7 @@ void TreeGen::Generate()
 	models.Del(tree);
 	tree = &models.Make<ModelTree>();
 	Orientation orient{{0,0,1}, {0,1,0}, {-1,0,0}};
-	MakeBranch(Pos(0,0,0), orient, 10, 0.01, 1);
+	MakeBranch(Pos(0,0,0), orient, 10, 0.01, 1, branchKD.RandomVal(gen));
 }
 
 Menu* TreeGen::CreateMenu()
@@ -142,7 +148,7 @@ Menu* TreeGen::CreateMenu()
 	return menu;
 }
 
-void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAmplitude, Val bendRate)
+void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAmplitude, Val bendRate, Val kD)
 {
 	constexpr size_t minKeyPointCount = 3;
 	static_assert(minKeyPointCount > 1);
@@ -153,6 +159,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 					<< " len: " << len
 					<< " bendAmplitude: " << bendAmplitude
 					<< " bendRate: " << bendRate
+					<< " kD: " << kD
 					<< std::endl;
 	// 1. Рассчитываем число ключевых точек на 1 метр.
 	const Val keyCount1m = bendRate;
@@ -190,7 +197,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 	}
 
 	// 4. Создание ветки.
-	ModelTrunk& modTrunk = tree->GetModels().Make<ModelTrunk>(aKey);
+	ModelTrunk& modTrunk = tree->GetModels().Make<ModelTrunk>(aKey, kD);
 	modTrunk.SetTexture(texBark);
 
 	// 5. Создание подветок.
@@ -215,7 +222,8 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAm
 
 		MakeBranch(pos, orient, lenChild,
 			bendAmplitude * branchAmplitudeMultiplier.RandomVal(gen),
-			bendRate * branchBendRateMultiplier.RandomVal(gen));
+			bendRate * branchBendRateMultiplier.RandomVal(gen),
+			kD);
 
 		x += trunkLen * branchStep.RandomVal(gen);
 		even = !even;

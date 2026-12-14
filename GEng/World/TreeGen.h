@@ -20,6 +20,7 @@ class TreeGen
 	ValApprox branchStep{0.1, 0.05};								///< Шаг между подветками, доля длины.
 	ValApprox branchAngle{pi4 * 0.5, pi4 * 0.5};					///< Наклон ветки (вниз/вверх), рад.
 	ValApprox branchDeviationAngle{pi4 * 0.9, pi4 * 0.5};			///< Отклонение подветки от родителя, рад.
+	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.
 	ValApprox branchAmplitudeMultiplier{1.35, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
 	ValApprox branchBendRateMultiplier{1.35, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.
 	static Menu* CreateMenu();
@@ -40,7 +41,8 @@ protected:
 	///	@param[in] len - длина.
 	///	@param[in] bendAmplitude - максимальная дистанция отклонения изгибов, доля от длины.
 	///	@param[in] bendRate - изогнутость, число ключевых точек изгиба на 1 метр.
-    void MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAmplitude, Val bendRate);
+	///	@param[in] kD - коэффициент диаметра на 1 м длины.
+	void MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAmplitude, Val bendRate, Val kD);
 };
 
 TreeGen& GetTreeGen();
