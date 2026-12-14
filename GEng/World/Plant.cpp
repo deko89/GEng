@@ -11,6 +11,7 @@ ValN ModelTrunk::nSgmD = nSgmLen * pi;
 const size_t iModifTaper = 0; // Позиция Modifs::Taper.
 const size_t iModifSpline = 1; // Позиция Modifs::Spline.
 const Val dMin = 0.005; // Диаметр кончика, м.
+const Val dBaseMin = dMin * 1.01; // Минимальный диаметр основания (на 1% больше кончика), м.
 ModelTrunk::ModelTrunk(const vector<Pos>& aKey, Val kD) :
 	kD(kD)
 {
@@ -23,6 +24,7 @@ void ModelTrunk::Update()
 	// Расчёт данных.
 	len = GetSpline().GetLen();
 	d = kD * len;
+	if (d < dBaseMin) d = dBaseMin;
 	sgmL = len * nSgmLen;
 	sgmC = d * nSgmD;
 	if (sgmC < 3) sgmC = 3;
