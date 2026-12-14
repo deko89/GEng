@@ -10,10 +10,11 @@ ValN ModelTrunk::nSgmLen = 30;
 ValN ModelTrunk::nSgmD = nSgmLen * pi;
 const size_t iModifTaper = 0; // Позиция Modifs::Taper.
 const size_t iModifSpline = 1; // Позиция Modifs::Spline.
+const Val dMin = 0.005; // Диаметр кончика, м.
 ModelTrunk::ModelTrunk(const vector<Pos>& aKey, Val kD) :
 	kD(kD)
 {
-	modif.Make<Modifs::Taper>(0.005 / d);
+	modif.Make<Modifs::Taper>(1); // Соответствует iModifTaper. Коэффициент задаётся в Update.
 	modif.Make<Modifs::Spline>(aKey); // Соответствует iModifSpline.
 	Update();
 }
@@ -25,6 +26,9 @@ void ModelTrunk::Update()
 	sgmL = len * nSgmLen;
 	sgmC = d * nSgmD;
 	if (sgmC < 3) sgmC = 3;
+
+	// Заострение до диаметра кончика.
+	GetTaper().taper = dMin / d;
 
 	if (logLvl >= LogDebug)
 		std::cout	<< "ModelTrunk::Update:"
