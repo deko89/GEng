@@ -43,6 +43,12 @@ SplineCalc& ModelTrunk::GetSpline()
 	assert(s);
 	return s->spline;
 }
+Modifs::Taper& ModelTrunk::GetTaper()
+{
+	Modifs::Taper* t = dynamic_cast<Modifs::Taper*>( modif[iModifTaper] );
+	assert(t);
+	return *t;
+}
 Val ModelTrunk::GetD(Val pos) const
 {
 	return ModelCylinder::GetD(pos, iModifTaper);

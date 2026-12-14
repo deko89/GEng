@@ -19,6 +19,7 @@ class ModelTrunk : public ModelCylinder
 	ModelTrunk(const vector<Pos>& aKey, Val kD = kDDefault);
 	void Update(); ///< Обновить модель (применить новые данные).
 	SplineCalc& GetSpline();
+	Modifs::Taper& GetTaper(); ///< Получить модификатор заострения.
 	Val GetD(Val pos) const; ///< Получить диаметр в позиции (по длине).
 };
 
