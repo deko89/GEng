@@ -10,7 +10,8 @@ ValN ModelTrunk::nSgmLen = 30;
 ValN ModelTrunk::nSgmD = nSgmLen * pi;
 const size_t iModifTaper = 0; // Позиция Modifs::Taper.
 const size_t iModifSpline = 1; // Позиция Modifs::Spline.
-ModelTrunk::ModelTrunk(const vector<Pos>& aKey)
+ModelTrunk::ModelTrunk(const vector<Pos>& aKey, Val kD) :
+	kD(kD)
 {
 	modif.Make<Modifs::Taper>(0.005 / d);
 	modif.Make<Modifs::Spline>(aKey); // Соответствует iModifSpline.

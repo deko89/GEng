@@ -11,10 +11,12 @@ class ModelTrunk : public ModelCylinder
 {	public:
 	static ValN	nSgmLen,	///< Число сегментов на 1 м длины.
 				nSgmD;		///< Число сегментов на 1 м диаметра.
-	Val kD = 0.04;			///< Коэффициент диаметра на 1 м длины.
+	static constexpr Val kDDefault = 0.04;	///< Коэффициент диаметра по умолчанию.
+	Val kD = kDDefault;		///< Коэффициент диаметра на 1 м длины.
 	/** Конструктор.
-		param[in] aKey - ключевые точки (через которые проходит). */
-	ModelTrunk(const vector<Pos>& aKey);
+		@param[in] aKey - ключевые точки (через которые проходит).
+		@param[in] kD - коэффициент диаметра на 1 м длины. */
+	ModelTrunk(const vector<Pos>& aKey, Val kD = kDDefault);
 	void Update(); ///< Обновить модель (применить новые данные).
 	SplineCalc& GetSpline();
 	Val GetD(Val pos) const; ///< Получить диаметр в позиции (по длине).
