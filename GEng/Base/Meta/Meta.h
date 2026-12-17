@@ -57,7 +57,7 @@ typedef time_point<system_clock> Time;  ///< Время.
 // Специализированные типы.
 typedef GLuint		SlotMemG;			///< Слот глобальной памяти (uniform bufer).
 const GLenum ValId = GL_FLOAT;			///< Код типа чисел (для команд рисования).
-// Есть ещё: ValIdImGui.
+// Есть ещё: ValIdImGui, ValNIdImGui, ValIIdImGui.
 const GLenum IndId = GL_UNSIGNED_SHORT;	///< Код типа индексов вершин (для команд рисования).
 
 // Общие типы.

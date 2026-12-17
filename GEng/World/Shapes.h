@@ -51,6 +51,16 @@ class TextBox : public Shape
 	virtual void Draw() const override;
 };
 
+/// Поле для числа.
+template<typename T>
+class NumBox : public Shape
+{	public:
+	T& num;		///< Значение.
+	Str text;	///< Подпись.
+	NumBox(T& num, StrR text);
+	virtual void Draw() const override;
+};
+
 /// Поле для ValApprox.
 class ValApproxBox : public Shape
 {	public:

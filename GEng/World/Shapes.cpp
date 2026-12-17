@@ -1,7 +1,10 @@
 #include "Shapes.h"
+#include <type_traits>
 #include "imgui.h"
 
-const ImGuiDataType ValIdImGui = ImGuiDataType_Float;	///< Код типа чисел (для ImGui).
+const ImGuiDataType ValIdImGui	= ImGuiDataType_Float;	///< Код типа Val (для ImGui).
+const ImGuiDataType ValNIdImGui	= ImGuiDataType_U32;	///< Код типа ValN (для ImGui).
+const ImGuiDataType ValIIdImGui	= ImGuiDataType_S32;	///< Код типа ValI (для ImGui).
 
 namespace GEng
 {
@@ -94,6 +97,30 @@ void TextBox::Draw() const
 {
 	ImGui::Text( "%s", text.c_str() );
 }
+// NumBox ////////////////////////////////////////////////////////////
+template<typename T>
+NumBox<T>::NumBox(T& num, StrR text) :
+	num(num), text(text)
+{}
+template<typename T>
+void NumBox<T>::Draw() const
+{
+	ImGuiDataType id;
+	T step, stepFast;
+	if constexpr (std::is_floating_point_v<T>)
+	{	id = ValIdImGui;
+		step = 0.1;
+		stepFast = 10;
+	} else
+	{	id = std::is_signed_v<T> ? ValIIdImGui : ValNIdImGui;
+		step = 1;
+		stepFast = 10;
+	}
+	ImGui::InputScalar(text.c_str(), id, &num, &step, &stepFast);
+}
+template class NumBox<Val>;
+template class NumBox<ValN>;
+template class NumBox<ValI>;
 // ValApproxBox //////////////////////////////////////////////////////
 ValApproxBox::ValApproxBox(ValApprox& v, StrR text, bool positive) :
 	v(v), text(text), positive(positive)
