@@ -2,6 +2,7 @@
 #define MassivPtr_H
 
 #include <vector>
+#include <utility>
 
 /// Массив указателей.
 template<class C> class MassivPtr: public std::vector<C*>
@@ -12,7 +13,11 @@ template<class C> class MassivPtr: public std::vector<C*>
 	C* Add() { C* p = new C;   Base::push_back(p);   return p; }
 	C* Add(C* p) { Base::push_back(p);   return p; }
 	template<typename T = C, typename... Arg>
-		T& Make(Arg... arg) {T* p = new T(arg...);   Base::push_back(p);   return *p;}
+	T& Make(Arg&&... arg)
+	{	T* p = new T(std::forward<Arg>(arg)...);
+		Base::push_back(p);
+		return *p;
+	}
 	void clear()
 	{
 		for (C* e: *this) delete e;

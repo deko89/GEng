@@ -20,49 +20,40 @@ void TreeGen::Init(Shapes& shapes)
 	form.shapes.Make<SameLine>();
 	form.shapes.Make<TextBox>(_("\t\t\t\t\tРазброс"));
 
-	ValApproxBox* v;
-
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchStart,
 		_("Начало веток, доля длины"),
 		true);
-	form.shapes.push_back(v);
 
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchStep,
 		_("Шаг между ветками, доля длины"),
 		true);
-	form.shapes.push_back(v);
 
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchAngle,
 		_("Наклон ветки (вниз/вверх), рад"),
 		false);
-	form.shapes.push_back(v);
 
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchDeviationAngle,
 		_("Отклонение ветки от родителя, рад"),
 		true);
-	form.shapes.push_back(v);
 
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchKD,
 		_("Диаметр ветки на 1 м длины, м"),
 		true);
-	form.shapes.push_back(v);
 
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchAmplitudeMultiplier,
 		_("Множитель амплитуды изгиба на следующем уровне"),
 		true);
-	form.shapes.push_back(v);
 
-	v = new ValApproxBox(
+	form.shapes.Make<ValApproxBox>(
 		branchBendRateMultiplier,
 		_("Множитель частоты изгиба на следующем уровне"),
 		true);
-	form.shapes.push_back(v);
 
 	Button& btn = form.shapes.Make<Button>(_("Создать"));
 	btn.action = [this]() {Generate();};
