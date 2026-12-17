@@ -55,6 +55,10 @@ void TreeGen::Init(Shapes& shapes)
 		_("Множитель частоты изгиба на следующем уровне"),
 		true);
 
+	form.shapes.Make< NumBox<ValN> >(
+		seed,
+		_("Зерно/ключ генерации (seed)"));
+
 	Button& btn = form.shapes.Make<Button>(_("Создать"));
 	btn.action = [this]() {Generate();};
 }
@@ -96,12 +100,15 @@ void TreeGen::SaveAs()
 
 void TreeGen::Generate()
 {
+	gen.seed(seed);
+
 	if (!texBark)
 		texBark.Load("Res/Bark.jpg"); //tmp
 
 	Models& models = GetEng().proj.world.models;
 	models.Del(tree);
 	tree = &models.Make<ModelTree>();
+	tree->seed = seed;
 	Orientation orient{{0,0,1}, {0,1,0}, {-1,0,0}};
 	MakeBranch(Pos(0,0,0), orient, 10, 0.01, 1, branchKD.RandomVal(gen));
 }

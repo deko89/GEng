@@ -23,6 +23,7 @@ class TreeGen
 	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.
 	ValApprox branchAmplitudeMultiplier{1.35, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
 	ValApprox branchBendRateMultiplier{1.35, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.
+	ValN seed = 0;	///< Зерно/ключ генерации.
 	static Menu* CreateMenu();
 	void Init(Shapes& shapes);
 	void Load();
