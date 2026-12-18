@@ -21,6 +21,11 @@ void TreeGen::Init(Shapes& shapes)
 	form.shapes.Make<TextBox>(_("\t\t\t\t\tРазброс"));
 
 	form.shapes.Make<ValApproxBox>(
+		treeH,
+		_("Высота дерева, м"),
+		true);
+
+	form.shapes.Make<ValApproxBox>(
 		branchStart,
 		_("Начало веток, доля длины"),
 		true);
@@ -45,10 +50,18 @@ void TreeGen::Init(Shapes& shapes)
 		_("Диаметр ветки на 1 м длины, м"),
 		true);
 
+	form.shapes.Make<NumBox>(
+		bendAmplitude,
+		_("Амплитуда изгиба, доля длины"));
+
 	form.shapes.Make<ValApproxBox>(
 		branchAmplitudeMultiplier,
 		_("Множитель амплитуды изгиба на следующем уровне"),
 		true);
+
+	form.shapes.Make<NumBox>(
+		bendRate,
+		_("Число точек изгиба на 1 м длины"));
 
 	form.shapes.Make<ValApproxBox>(
 		branchBendRateMultiplier,
@@ -110,7 +123,9 @@ void TreeGen::Generate()
 	tree = &models.Make<ModelTree>();
 	tree->seed = seed;
 	Orientation orient{{0,0,1}, {0,1,0}, {-1,0,0}};
-	MakeBranch(Pos(0,0,0), orient, 10, 0.01, 1, branchKD.RandomVal(gen));
+	MakeBranch(Pos(0,0,0), orient,
+		treeH.RandomVal(gen), bendAmplitude, bendRate,
+		branchKD.RandomVal(gen));
 }
 
 Menu* TreeGen::CreateMenu()

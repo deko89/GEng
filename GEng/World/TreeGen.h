@@ -16,12 +16,15 @@ class TreeGen
 	static constexpr Val spreadBase = 0.3;
 	static constexpr Val minDiameterBranch = 0.005;					///< Минимальный диаметр веток, м.
 	static constexpr Val minDiameterBranchStart = 0.010;			///< Минимальный диаметр для начала подветок, м.
+	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
 	ValApprox branchStart{0.15, 0.05};								///< Начало подветок, доля длины.
 	ValApprox branchStep{0.1, 0.05};								///< Шаг между подветками, доля длины.
 	ValApprox branchAngle{pi4 * 0.5, pi4 * 0.5};					///< Наклон ветки (вниз/вверх), рад.
 	ValApprox branchDeviationAngle{pi4 * 0.9, pi4 * 0.5};			///< Отклонение подветки от родителя, рад.
 	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.
+	Val bendAmplitude = 0.01;										///< Максимальная дистанция отклонения изгибов, доля длины.
 	ValApprox branchAmplitudeMultiplier{1.35, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
+	Val bendRate = 1;												///< Изогнутость, число точек изгиба на 1 м длины.
 	ValApprox branchBendRateMultiplier{1.35, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.
 	ValN seed = 0;	///< Зерно/ключ генерации.
 	static Menu* CreateMenu();
