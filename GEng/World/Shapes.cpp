@@ -99,11 +99,11 @@ void TextBox::Draw() const
 }
 // NumBox ////////////////////////////////////////////////////////////
 template<typename T>
-NumBox<T>::NumBox(T& num, StrR text) :
+NumBoxT<T>::NumBoxT(T& num, StrR text) :
 	num(num), text(text)
 {}
 template<typename T>
-void NumBox<T>::Draw() const
+void NumBoxT<T>::Draw() const
 {
 	ImGuiDataType id;
 	T step, stepFast;
@@ -118,9 +118,9 @@ void NumBox<T>::Draw() const
 	}
 	ImGui::InputScalar(text.c_str(), id, &num, &step, &stepFast);
 }
-template class NumBox<Val>;
-template class NumBox<ValN>;
-template class NumBox<ValI>;
+template class NumBoxT<Val>;
+template class NumBoxT<ValN>;
+template class NumBoxT<ValI>;
 // ValApproxBox //////////////////////////////////////////////////////
 ValApproxBox::ValApproxBox(ValApprox& v, StrR text, bool positive) :
 	v(v), text(text), positive(positive)

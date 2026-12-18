@@ -55,7 +55,7 @@ void TreeGen::Init(Shapes& shapes)
 		_("Множитель частоты изгиба на следующем уровне"),
 		true);
 
-	form.shapes.Make< NumBox<ValN> >(
+	form.shapes.Make<NumNBox>(
 		seed,
 		_("Зерно/ключ генерации (seed)"));
 
