@@ -16,6 +16,7 @@ class TreeGen
 	static constexpr Val spreadBase = 0.3;
 	static constexpr Val minDiameterBranch = 0.005;					///< Минимальный диаметр веток, м.
 	static constexpr Val minDiameterBranchStart = 0.010;			///< Минимальный диаметр для начала подветок, м.
+	static constexpr size_t lvlCount = 5;							///< Количество уровней веток.
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
 	ValApprox branchStart{0.15, 0.05};								///< Начало подветок, доля длины.
 	ValApprox branchStep{0.1, 0.05};								///< Шаг между подветками, доля длины.
@@ -46,7 +47,9 @@ protected:
 	///	@param[in] bendAmplitude - максимальная дистанция отклонения изгибов, доля от длины.
 	///	@param[in] bendRate - изогнутость, число ключевых точек изгиба на 1 метр.
 	///	@param[in] kD - коэффициент диаметра на 1 м длины.
-	void MakeBranch(Pos pos, const Orientation& orient, Val len, Val bendAmplitude, Val bendRate, Val kD);
+	///	@param[in] lvl - уровень ветвления (0 - ствол, lvlCount - последний).
+	void MakeBranch(Pos pos, const Orientation& orient, Val len,
+		Val bendAmplitude, Val bendRate, Val kD, size_t lvl = 0);
 };
 
 TreeGen& GetTreeGen();
