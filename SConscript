@@ -149,6 +149,9 @@ env.StaticLibrary(
 	# Также нужно для отслеживания изменений в .h файлах (неявные зависимости).
 	CPPPATH = dirsIncLibSys + dirsIncProj,
 
+	# Определения. Движок собирается с генератором деревьев (для приложения TreeGen).
+	CPPDEFINES = envCppDef + ['M_TreeGen'],
+
 	# Пути поиска исполняемых библиотек.
 	LIBPATH = dirsLibSys,
 
