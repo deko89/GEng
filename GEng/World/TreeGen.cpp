@@ -31,12 +31,12 @@ void TreeGen::Init(Shapes& shapes)
 		true);
 
 	form.shapes.Make<TextBox>(
-		_("Шаг между ветками (по уровням), %"));
+		_("Шаг между ветками и разброс (по уровням), %"));
 
 	ValApproxRow& row = form.shapes.Make<ValApproxRow>(
 		branchStep.data(),
 		branchStep.size());
-	row.w = 175;
+	row.w = 90;
 	row.space = 10;
 	row.min = 1;
 	row.max = 100;

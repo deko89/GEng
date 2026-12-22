@@ -141,7 +141,6 @@ ValApproxRow::ValApproxRow(ValApprox* a, size_t n) :
 {}
 void ValApproxRow::Draw() const
 {
-	const Val stepFast = step * 10;
 	for (size_t i = 0; i < n; ++i)
 	{	if (i)
 			ImGui::SameLine(0, space);
@@ -151,7 +150,7 @@ void ValApproxRow::Draw() const
 		ImGui::PushID((int)i);
 		if (w > 0)
 			ImGui::SetNextItemWidth(w);
-		ImGui::InputScalarN("", ValIdImGui, &a[i].val, 2, &step, &stepFast, "%.1f");
+		ImGui::DragScalarN("", ValIdImGui, &a[i].val, 2, step, &min, &max, "%.1f");
 		ImGui::PopID();
 		if (a[i].spread < 0)
 			a[i].spread = 0;
