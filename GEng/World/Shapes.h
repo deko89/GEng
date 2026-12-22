@@ -83,6 +83,8 @@ class ValApproxRow : public Shape
 	Val min = -vInf;	///< Минимум диапазона (с учётом разброса).
 	Val max =  vInf;	///< Максимум диапазона (с учётом разброса).
 	Val step = 0.1;		///< Шаг изменения значения.
+	Val w = 0;			///< Ширина поля; 0 - по умолчанию.
+	Val space = -1;		///< Пробел между полями; -1 - по умолчанию.
 	ValApproxRow(ValApprox* a, size_t n);
 	virtual void Draw() const override;
 };

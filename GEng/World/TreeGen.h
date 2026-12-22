@@ -20,10 +20,10 @@ class TreeGen
 	static constexpr size_t lvlCount = 5;							///< Количество уровней веток.
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
 	ValApprox branchStart{0.15, 0.05};								///< Начало подветок, доля длины.
-	/// Шаг между подветками по уровням, доля длины.
+	/// Шаг между подветками по уровням, %.
 	std::array<ValApprox, lvlCount> branchStep
 	{{
-		{0.1, 0.05}, {0.1, 0.05}, {0.1, 0.05}, {0.1, 0.05}, {0.1, 0.05}
+		{7, 3}, {12, 5}, {20, 10}, {25, 10}, {30, 15}
 	}};
 	ValApprox branchAngle{pi4 * 0.5, pi4 * 0.5};					///< Наклон ветки (вниз/вверх), рад.
 	ValApprox branchDeviationAngle{pi4 * 0.9, pi4 * 0.5};			///< Отклонение подветки от родителя, рад.

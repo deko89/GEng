@@ -144,9 +144,14 @@ void ValApproxRow::Draw() const
 	const Val stepFast = step * 10;
 	for (size_t i = 0; i < n; ++i)
 	{	if (i)
-			ImGui::SameLine();
+			ImGui::SameLine(0, space);
+		ImGui::AlignTextToFramePadding();
+		ImGui::Text("%zu", i + 1);
+		ImGui::SameLine(0, 0);
 		ImGui::PushID((int)i);
-		ImGui::InputScalarN("", ValIdImGui, &a[i].val, 2, &step, &stepFast);
+		if (w > 0)
+			ImGui::SetNextItemWidth(w);
+		ImGui::InputScalarN("", ValIdImGui, &a[i].val, 2, &step, &stepFast, "%.1f");
 		ImGui::PopID();
 		if (a[i].spread < 0)
 			a[i].spread = 0;
