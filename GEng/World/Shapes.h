@@ -75,6 +75,18 @@ class ValApproxBox : public Shape
 	virtual void Draw() const override;
 };
 
+/// Ряд полей ValApprox в одну строку.
+class ValApproxRow : public Shape
+{	public:
+	ValApprox* a;		///< Массив значений.
+	size_t n;			///< Количество.
+	Val min = -vInf;	///< Минимум диапазона (с учётом разброса).
+	Val max =  vInf;	///< Максимум диапазона (с учётом разброса).
+	Val step = 0.1;		///< Шаг изменения значения.
+	ValApproxRow(ValApprox* a, size_t n);
+	virtual void Draw() const override;
+};
+
 /// Кнопка.
 class Button : public Shape
 {	public:

@@ -1,5 +1,6 @@
 #include "Shapes.h"
 #include <type_traits>
+#include <algorithm>
 #include "imgui.h"
 
 const ImGuiDataType ValIdImGui	= ImGuiDataType_Float;	///< Код типа Val (для ImGui).
@@ -133,6 +134,24 @@ void ValApproxBox::Draw() const
 		v.spread = 0;
 	if (positive && v.val < v.spread)
 		v.val = v.spread;
+}
+// ValApproxRow //////////////////////////////////////////////////////
+ValApproxRow::ValApproxRow(ValApprox* a, size_t n) :
+	a(a), n(n)
+{}
+void ValApproxRow::Draw() const
+{
+	const Val stepFast = step * 10;
+	for (size_t i = 0; i < n; ++i)
+	{	if (i)
+			ImGui::SameLine();
+		ImGui::PushID((int)i);
+		ImGui::InputScalarN("", ValIdImGui, &a[i].val, 2, &step, &stepFast);
+		ImGui::PopID();
+		if (a[i].spread < 0)
+			a[i].spread = 0;
+		a[i].val = std::clamp(a[i].val, min + a[i].spread, max - a[i].spread);
+	}
 }
 // Button ////////////////////////////////////////////////////////////
 void Button::Draw() const

@@ -1,6 +1,7 @@
 #ifndef TreeGen_H
 #define TreeGen_H
 
+#include <array>
 #include <random>
 #include "GEng/Base/Meta/Meta.h"
 #include "GEng/World/Shapes.h"
@@ -19,7 +20,11 @@ class TreeGen
 	static constexpr size_t lvlCount = 5;							///< Количество уровней веток.
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
 	ValApprox branchStart{0.15, 0.05};								///< Начало подветок, доля длины.
-	ValApprox branchStep{0.1, 0.05};								///< Шаг между подветками, доля длины.
+	/// Шаг между подветками по уровням, доля длины.
+	std::array<ValApprox, lvlCount> branchStep
+	{{
+		{0.1, 0.05}, {0.1, 0.05}, {0.1, 0.05}, {0.1, 0.05}, {0.1, 0.05}
+	}};
 	ValApprox branchAngle{pi4 * 0.5, pi4 * 0.5};					///< Наклон ветки (вниз/вверх), рад.
 	ValApprox branchDeviationAngle{pi4 * 0.9, pi4 * 0.5};			///< Отклонение подветки от родителя, рад.
 	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.

@@ -30,10 +30,12 @@ void TreeGen::Init(Shapes& shapes)
 		_("Начало веток, доля длины"),
 		true);
 
-	form.shapes.Make<ValApproxBox>(
-		branchStep,
-		_("Шаг между ветками, доля длины"),
-		true);
+	form.shapes.Make<TextBox>(
+		_("Шаг между ветками (по уровням), доля длины"));
+
+	form.shapes.Make<ValApproxRow>(
+		branchStep.data(),
+		branchStep.size());
 
 	form.shapes.Make<ValApproxBox>(
 		branchAngle,
@@ -242,7 +244,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 			bendRate * branchBendRateMultiplier.RandomVal(gen),
 			kD, lvl + 1);
 
-		x += trunkLen * branchStep.RandomVal(gen);
+		x += trunkLen * branchStep[lvl].RandomVal(gen);
 		even = !even;
 	}
 }
