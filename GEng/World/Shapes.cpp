@@ -147,9 +147,9 @@ void ValApproxRow::Draw() const
 		ImGui::AlignTextToFramePadding();
 		ImGui::Text("%zu", i + 1);
 		ImGui::SameLine(0, 0);
-		ImGui::PushID((int)i);
 		if (w > 0)
 			ImGui::SetNextItemWidth(w);
+		ImGui::PushID((int)i);
 		ImGui::DragScalarN("", ValIdImGui, &a[i].val, 2, step, &min, &max, "%.1f");
 		ImGui::PopID();
 		if (a[i].spread < 0)
