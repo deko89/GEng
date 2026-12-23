@@ -19,16 +19,16 @@ class TreeGen
 	static constexpr Val minDiameterBranchStart = 0.010;			///< Минимальный диаметр для начала подветок, м.
 	static constexpr size_t lvlCount = 5;							///< Количество уровней веток.
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
-	ValApprox branchStart{0.15, 0.05};								///< Начало подветок, доля длины.
+	ValApprox branchStart{15, 5};									///< Начало подветок, % длины.
 	/// Шаг между подветками по уровням, %.
 	std::array<ValApprox, lvlCount> branchStep
 	{{
 		{7, 3}, {12, 5}, {20, 10}, {25, 10}, {30, 15}
 	}};
-	ValApprox branchAngle{pi4 * 0.5, pi4 * 0.5};					///< Наклон ветки (вниз/вверх), рад.
-	ValApprox branchDeviationAngle{pi4 * 0.9, pi4 * 0.5};			///< Отклонение подветки от родителя, рад.
+	ValApprox branchAngle{21, 21};									///< Наклон ветки (вниз/вверх), °.
+	ValApprox branchDeviationAngle{35, 19};							///< Отклонение подветки от родителя, °.
 	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.
-	Val bendAmplitude = 0.01;										///< Максимальная дистанция отклонения изгибов, доля длины.
+	Val bendAmplitude = 1;											///< Максимальная дистанция отклонения изгибов, % длины.
 	ValApprox branchAmplitudeMultiplier{1.35, Ratio{spreadBase}};	///< Множитель амплитуды изгиба на следующем уровне.
 	Val bendRate = 1;												///< Изогнутость, число точек изгиба на 1 м длины.
 	ValApprox branchBendRateMultiplier{1.35, Ratio{spreadBase}};	///< Множитель частоты изгиба на следующем уровне.

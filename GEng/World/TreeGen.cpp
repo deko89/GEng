@@ -27,7 +27,7 @@ void TreeGen::Init(Shapes& shapes)
 
 	form.shapes.Make<ValApproxBox>(
 		branchStart,
-		_("Начало веток, доля длины"),
+		_("Начало веток, % длины"),
 		true);
 
 	form.shapes.Make<TextBox>(
@@ -43,12 +43,12 @@ void TreeGen::Init(Shapes& shapes)
 
 	form.shapes.Make<ValApproxBox>(
 		branchAngle,
-		_("Наклон ветки (вниз/вверх), рад"),
+		_("Наклон ветки (вниз/вверх), °"),
 		false);
 
 	form.shapes.Make<ValApproxBox>(
 		branchDeviationAngle,
-		_("Отклонение ветки от родителя, рад"),
+		_("Отклонение ветки от родителя, °"),
 		true);
 
 	form.shapes.Make<ValApproxBox>(
@@ -58,7 +58,7 @@ void TreeGen::Init(Shapes& shapes)
 
 	form.shapes.Make<NumBox>(
 		bendAmplitude,
-		_("Амплитуда изгиба, доля длины"));
+		_("Амплитуда изгиба, % длины"));
 
 	form.shapes.Make<ValApproxBox>(
 		branchAmplitudeMultiplier,
@@ -130,7 +130,7 @@ void TreeGen::Generate()
 	tree->seed = seed;
 	Orientation orient{{0,0,1}, {0,1,0}, {-1,0,0}};
 	MakeBranch(Pos(0,0,0), orient,
-		treeH.RandomVal(gen), bendAmplitude, bendRate,
+		treeH.RandomVal(gen), bendAmplitude / 100, bendRate,
 		branchKD.RandomVal(gen));
 }
 
@@ -228,7 +228,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 	const Val trunkLen = modTrunk.len;
 
 	bool even;
-	Val x = trunkLen * branchStart.RandomVal(gen);
+	Val x = trunkLen * branchStart.RandomVal(gen) / 100;
 	while (x < trunkLen && modTrunk.GetD(x) > minDiameterBranchStart)
 	{
 		// Позиция и ориентация вдоль родительской ветви.
@@ -237,9 +237,9 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 		Orientation orient = splineTrunk.GetOrient();
 
 		// Направление подветки.
-		const Val dev = branchDeviationAngle.RandomVal(gen); // Угол отклонения.
+		const Val dev = glm::radians(branchDeviationAngle.RandomVal(gen)); // Угол отклонения.
 		orient.Rotate(even? dev: -dev, Vec3(0,0,1));
-		orient.SetPitch( branchAngle.RandomVal(gen) );
+		orient.SetPitch( glm::radians(branchAngle.RandomVal(gen)) );
 
 		const Val lenChild = ValApprox((trunkLen - x) * 0.75, Ratio{0.15}).RandomVal(gen);
 
