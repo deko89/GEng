@@ -238,7 +238,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 
 		// Направление подветки.
 		const Val dev = branchDeviationAngle.RandomVal(gen); // Угол отклонения.
-		orient.Yaw(even? dev: -dev);
+		orient.Rotate(even? dev: -dev, Vec3(0,0,1));
 		orient.SetPitch( branchAngle.RandomVal(gen) );
 
 		const Val lenChild = ValApprox((trunkLen - x) * 0.75, Ratio{0.15}).RandomVal(gen);

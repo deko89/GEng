@@ -147,6 +147,7 @@ struct Orientation
 {	Vec3 dir;	///< Направление (x, касательная).
 	Vec3 left;	///< Влево (y, бинормаль).
 	Vec3 up;	///< Вверх (z, нормаль).
+	void Rotate(Val angle, Vec3 axis);	///< Поворот вокруг произвольной оси.
 	void Yaw(Val angle);	///< Поворот влево/вправо (вращение вокруг оси up).
 	void Pitch(Val angle);	///< Наклон вниз/вверх (вращение вокруг оси left).
 	/// @brief Установка тангажа (dir под углом angle над плоскостью xy).

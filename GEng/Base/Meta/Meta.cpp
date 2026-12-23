@@ -49,6 +49,13 @@ bool Rect2::IsIntersect(Ray2 ray) const
 	return false;
 }
 // Orientation ///////////////////////////////////////////////////////
+void Orientation::Rotate(Val angle, Vec3 axis)
+{
+	glm::quat q = glm::angleAxis(angle, axis);
+	dir = glm::rotate(q, dir);
+	left = glm::rotate(q, left);
+	up = glm::rotate(q, up);
+}
 void Orientation::Yaw(Val angle)
 {
 	glm::quat q = glm::angleAxis(angle, up);
