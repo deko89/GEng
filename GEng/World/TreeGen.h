@@ -47,12 +47,9 @@ protected:
 	///	@param[in] pos - позиция начала.
 	///	@param[in] orient - ориентация.
 	///	@param[in] len - длина.
-	///	@param[in] bendAmplitude - максимальная дистанция отклонения изгибов, доля от длины.
-	///	@param[in] bendRate - изогнутость, число ключевых точек изгиба на 1 метр.
 	///	@param[in] kD - коэффициент диаметра на 1 м длины.
 	///	@param[in] lvl - уровень ветвления (0 - ствол, lvlCount - последний).
-	void MakeBranch(Pos pos, const Orientation& orient, Val len,
-		Val bendAmplitude, Val bendRate, Val kD, size_t lvl = 0);
+	void MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, size_t lvl = 0);
 };
 
 TreeGen& GetTreeGen();

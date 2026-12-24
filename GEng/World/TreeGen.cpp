@@ -119,9 +119,7 @@ void TreeGen::Generate()
 	tree = &models.Make<ModelTree>();
 	tree->seed = seed;
 	Orientation orient{{0,0,1}, {0,1,0}, {-1,0,0}};
-	MakeBranch(Pos(0,0,0), orient,
-		treeH.RandomVal(gen), bendAmplitude / 100, bendRate,
-		branchKD.RandomVal(gen));
+	MakeBranch(Pos(0,0,0), orient, treeH.RandomVal(gen), branchKD.RandomVal(gen));
 }
 
 Menu* TreeGen::CreateMenu()
@@ -157,8 +155,7 @@ Menu* TreeGen::CreateMenu()
 	return menu;
 }
 
-void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
-	Val bendAmplitude, Val bendRate, Val kD, size_t lvl)
+void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, size_t lvl)
 {
 	constexpr size_t minKeyPointCount = 3;
 	static_assert(minKeyPointCount > 1);
@@ -192,7 +189,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 
 	ValApprox distK{distKey, Ratio{keyPointSpreadFactor}};
 
-	const Val amplitude = len * bendAmplitude;
+	const Val amplitude = len * bendAmplitude / 100;
 	std::uniform_real_distribution<Val> ampD(-amplitude, amplitude);
 
 	for (size_t k = 1; k < keyCount; ++k)
@@ -233,10 +230,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 
 		const Val lenChild = ValApprox((trunkLen - x) * 0.75, Ratio{0.15}).RandomVal(gen);
 
-		MakeBranch(pos, orient, lenChild,
-			bendAmplitude,
-			bendRate,
-			kD, lvl + 1);
+		MakeBranch(pos, orient, lenChild, kD, lvl + 1);
 
 		x += trunkLen * branchStep[lvl].RandomVal(gen) / 100;
 		even = !even;
