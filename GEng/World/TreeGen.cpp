@@ -60,19 +60,9 @@ void TreeGen::Init(Shapes& shapes)
 		bendAmplitude,
 		_("Амплитуда изгиба, % длины"));
 
-	form.shapes.Make<ValApproxBox>(
-		branchAmplitudeMultiplier,
-		_("Множитель амплитуды изгиба на следующем уровне"),
-		true);
-
 	form.shapes.Make<NumBox>(
 		bendRate,
 		_("Число точек изгиба на 1 м длины"));
-
-	form.shapes.Make<ValApproxBox>(
-		branchBendRateMultiplier,
-		_("Множитель частоты изгиба на следующем уровне"),
-		true);
 
 	form.shapes.Make<NumNBox>(
 		seed,
@@ -244,8 +234,8 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len,
 		const Val lenChild = ValApprox((trunkLen - x) * 0.75, Ratio{0.15}).RandomVal(gen);
 
 		MakeBranch(pos, orient, lenChild,
-			bendAmplitude * branchAmplitudeMultiplier.RandomVal(gen),
-			bendRate * branchBendRateMultiplier.RandomVal(gen),
+			bendAmplitude,
+			bendRate,
 			kD, lvl + 1);
 
 		x += trunkLen * branchStep[lvl].RandomVal(gen) / 100;
