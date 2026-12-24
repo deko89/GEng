@@ -192,6 +192,12 @@ void Shapes::Draw() const
 	for (Shape* s : *this)
 		s->Draw();
 }
+// PanelCollaps //////////////////////////////////////////////////////
+void PanelCollaps::Draw() const
+{
+	if ( ImGui::CollapsingHeader( name.c_str() ) )
+		shapes.Draw();
+}
 // Form //////////////////////////////////////////////////////////////
 void Form::Draw() const
 {

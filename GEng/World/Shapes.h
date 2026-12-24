@@ -133,6 +133,15 @@ class Shapes : public MassivPtr<Shape>
 	void Draw() const;
 };
 
+/// Сворачиваемая панель.
+class PanelCollaps : public Shape
+{	public:
+	Str name;
+	Shapes shapes;
+	PanelCollaps(StrR name) : name(name) {}
+	void Draw() const override;
+};
+
 /// Форма/окно.
 class Form : public Shape
 {	public:
