@@ -117,7 +117,9 @@ void NumBoxT<T>::Draw() const
 		step = 1;
 		stepFast = 10;
 	}
+	ImGui::PushID(this);
 	ImGui::InputScalar(text.c_str(), id, &num, &step, &stepFast);
+	ImGui::PopID();
 }
 template class NumBoxT<Val>;
 template class NumBoxT<ValN>;
@@ -129,7 +131,9 @@ ValApproxBox::ValApproxBox(ValApprox& v, StrR text, bool positive) :
 void ValApproxBox::Draw() const
 {
 	const Val step = 0.01, stepFast = 0.1;
+	ImGui::PushID(this);
 	ImGui::InputScalarN(text.c_str(), ValIdImGui, &v.val, 2, &step, &stepFast);
+	ImGui::PopID();
 	if (v.spread < 0)
 		v.spread = 0;
 	if (positive && v.val < v.spread)
