@@ -12,13 +12,30 @@ using namespace GEng;
 namespace GEng
 {
 
+/// Параметры ствола.
+struct TrunkPar
+{
+	ValApprox bendAmp;				///< Амплитуда изгиба, % длины.
+	ValApprox bendRate;				///< Частота изгиба, вершин на 1 м
+	void CreateUI(Shapes& shapes);
+};
+
 class TreeGen
 {	public:
 	static constexpr Val spreadBase = 0.3;
 	static constexpr Val minDiameterBranch = 0.005;					///< Минимальный диаметр веток, м.
 	static constexpr Val minDiameterBranchStart = 0.010;			///< Минимальный диаметр для начала подветок, м.
-	static constexpr size_t lvlCount = 5;							///< Количество уровней веток.
+	static constexpr size_t lvlCount = 6;							///< Количество уровней веток.
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
+	std::array<TrunkPar, lvlCount> aTrunkPar						///< Параметры веток по уровням.
+	{{
+		{.bendAmp{1.0, 0.3}, .bendRate{1.0, 0.3}},
+		{.bendAmp{1.3, 0.4}, .bendRate{1.3, 0.4}},
+		{.bendAmp{1.7, 0.5}, .bendRate{1.7, 0.5}},
+		{.bendAmp{2.1, 0.6}, .bendRate{2.1, 0.6}},
+		{.bendAmp{2.7, 0.7}, .bendRate{2.7, 0.7}},
+		{.bendAmp{3.3, 0.8}, .bendRate{3.3, 0.8}},
+	}};
 	ValApprox branchStart{15, 5};									///< Начало подветок, % длины.
 	/// Шаг между подветками по уровням, %.
 	std::array<ValApprox, lvlCount> branchStep
@@ -28,8 +45,6 @@ class TreeGen
 	ValApprox branchAngle{21, 21};									///< Наклон ветки (вниз/вверх), °.
 	ValApprox branchDeviationAngle{35, 19};							///< Отклонение подветки от родителя, °.
 	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.
-	Val bendAmplitude = 1;											///< Максимальная дистанция отклонения изгибов, % длины.
-	Val bendRate = 1;												///< Изогнутость, число точек изгиба на 1 м длины.
 	ValN seed = 0;	///< Зерно/ключ генерации.
 	static Menu* CreateMenu();
 	void Init(Shapes& shapes);

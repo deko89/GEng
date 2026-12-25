@@ -1,5 +1,6 @@
 #include "TreeGen.h"
 #include <iostream>
+#include <format>
 #include <algorithm>
 #define GLM_ENABLE_EXPERIMENTAL
 #include "glm/gtx/rotate_vector.hpp"
@@ -9,12 +10,28 @@
 namespace GEng
 {
 
+// TrunkPar //////////////////////////////////////////////////////////
+void TrunkPar::CreateUI(Shapes& shapes)
+{
+	shapes.Make<ValApproxBox>(bendAmp,	_("Амплитуда изгиба, % длины"));
+	shapes.Make<ValApproxBox>(bendRate,	_("Частота изгиба, вершин на 1 м"));
+}
+// TreeGen ///////////////////////////////////////////////////////////
 TreeGen treeGen;
 TreeGen& GetTreeGen() {return treeGen;}
 
 void TreeGen::Init(Shapes& shapes)
 {
 	Form& form = shapes.Make<Form>(_("Параметры"));
+
+	for (size_t lvl = 0; lvl < lvlCount; ++lvl)
+	{
+		std::string label = (lvl == 0) ?
+			_("Ствол") :
+			std::format(_("Ветки {}-го уровня"), lvl);
+		PanelCollaps& panTrunk = form.shapes.Make<PanelCollaps>( label.c_str() );
+		aTrunkPar[lvl].CreateUI(panTrunk.shapes);
+	}
 
 	form.shapes.Make<TextBox>(_("Параметр"));
 	form.shapes.Make<SameLine>();
@@ -55,14 +72,6 @@ void TreeGen::Init(Shapes& shapes)
 		branchKD,
 		_("Диаметр ветки на 1 м длины, м"),
 		true);
-
-	form.shapes.Make<NumBox>(
-		bendAmplitude,
-		_("Амплитуда изгиба, % длины"));
-
-	form.shapes.Make<NumBox>(
-		bendRate,
-		_("Число точек изгиба на 1 м длины"));
 
 	form.shapes.Make<NumNBox>(
 		seed,
@@ -160,6 +169,9 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, si
 	constexpr size_t minKeyPointCount = 3;
 	static_assert(minKeyPointCount > 1);
 	constexpr Val keyPointSpreadFactor = 0.3;
+
+	Val bendAmplitude = aTrunkPar[lvl].bendAmp.RandomVal(gen);
+	Val bendRate = aTrunkPar[lvl].bendRate.RandomVal(gen);
 
 	if (logLvl >= LogDebug)
 		std::cout	<< " pos: " << pos
