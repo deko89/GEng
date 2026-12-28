@@ -130,7 +130,7 @@ ValApproxBox::ValApproxBox(ValApprox& v, StrR text, bool positive) :
 {}
 void ValApproxBox::Draw() const
 {
-	const Val step = 0.01, stepFast = 0.1;
+	const Val step = 0.1, stepFast = 10;
 	const float t = ImGui::CalcTextSize("±").x;
 	const float sp = ImGui::GetStyle().ItemSpacing.x;
 	const float rest = ImGui::CalcItemWidth() - t - 2 * sp;
