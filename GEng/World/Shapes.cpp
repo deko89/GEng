@@ -131,8 +131,21 @@ ValApproxBox::ValApproxBox(ValApprox& v, StrR text, bool positive) :
 void ValApproxBox::Draw() const
 {
 	const Val step = 0.01, stepFast = 0.1;
+	const float t = ImGui::CalcTextSize("±").x;
+	const float sp = ImGui::GetStyle().ItemSpacing.x;
+	const float rest = ImGui::CalcItemWidth() - t - 2 * sp;
+	const float w1 = std::trunc(rest / 2);
+	const float w2 = rest - w1;
 	ImGui::PushID(this);
-	ImGui::InputScalarN(text.c_str(), ValIdImGui, &v.val, 2, &step, &stepFast);
+	ImGui::SetNextItemWidth(w1);
+	ImGui::InputScalar("##val", ValIdImGui, &v.val, &step, &stepFast);
+	ImGui::SameLine();
+	ImGui::TextUnformatted("±");
+	ImGui::SameLine();
+	ImGui::SetNextItemWidth(w2);
+	ImGui::InputScalar("##spread", ValIdImGui, &v.spread, &step, &stepFast);
+	ImGui::SameLine();
+	ImGui::TextUnformatted(text.c_str());
 	ImGui::PopID();
 	if (v.spread < 0)
 		v.spread = 0;
