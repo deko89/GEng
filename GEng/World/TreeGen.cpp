@@ -33,10 +33,6 @@ void TreeGen::Init(Shapes& shapes)
 		aTrunkPar[lvl].CreateUI(panTrunk.shapes);
 	}
 
-	form.shapes.Make<TextBox>(_("Параметр"));
-	form.shapes.Make<SameLine>();
-	form.shapes.Make<TextBox>(_("\t\t\t\t\tРазброс"));
-
 	form.shapes.Make<ValApproxBox>(
 		treeH,
 		_("Высота дерева, м"),
