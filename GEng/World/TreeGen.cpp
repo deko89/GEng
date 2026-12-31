@@ -30,7 +30,8 @@ void TreeGen::Init(Shapes& shapes)
 			_("Ствол") :
 			std::format(_("Ветки {}-го уровня"), lvl);
 		PanelCollaps& panTrunk = form.shapes.Make<PanelCollaps>(label);
-		aTrunkPar[lvl].CreateUI(panTrunk.shapes);
+		TrunkPar& param = aTrunkPar[lvl];
+		param.CreateUI(panTrunk.shapes);
 	}
 
 	form.shapes.Make<ValApproxBox>(
@@ -168,8 +169,9 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, si
 
 	assert(lvl < lvlCount);
 
-	Val bendAmplitude = aTrunkPar[lvl].bendAmp.RandomVal(gen);
-	Val bendRate = aTrunkPar[lvl].bendRate.RandomVal(gen);
+	const TrunkPar& param = aTrunkPar[lvl];
+	Val bendAmplitude = param.bendAmp.RandomVal(gen);
+	Val bendRate = param.bendRate.RandomVal(gen);
 
 	if (logLvl >= LogDebug)
 		std::cout	<< " pos: " << pos
