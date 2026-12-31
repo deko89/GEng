@@ -12,11 +12,17 @@ using namespace GEng;
 namespace GEng
 {
 
-/// Параметры ствола/веток.
+/// Параметры веток.
+struct BranchPar
+{
+};
+
+/// Параметры ствола.
 struct TrunkPar
 {
 	ValApprox bendAmp;				///< Амплитуда изгиба, % длины.
 	ValApprox bendRate;				///< Частота изгиба, вершин на 1 м.
+	BranchPar branch;				///< Параметры веток.
 	void CreateUI(Shapes& shapes);
 };
 
