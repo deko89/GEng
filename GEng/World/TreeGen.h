@@ -15,6 +15,8 @@ namespace GEng
 /// Параметры веток.
 struct BranchPar
 {
+	ValApprox start{15, 5};			///< Начало подветок, % длины.
+	void CreateUI(Shapes& shapes);
 };
 
 /// Параметры ствола.
@@ -42,7 +44,6 @@ class TreeGen
 		{.bendAmp{2.7, 0.7}, .bendRate{2.7, 0.7}},
 		{.bendAmp{3.3, 0.8}, .bendRate{3.3, 0.8}},
 	}};
-	ValApprox branchStart{15, 5};									///< Начало подветок, % длины.
 	/// Шаг между подветками по уровням, %.
 	std::array<ValApprox, lvlCount> branchStep
 	{{

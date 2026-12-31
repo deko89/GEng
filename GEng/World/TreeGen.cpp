@@ -10,6 +10,11 @@
 namespace GEng
 {
 
+// BranchPar /////////////////////////////////////////////////////////
+void BranchPar::CreateUI(Shapes& shapes)
+{
+	shapes.Make<ValApproxBox>(start,	_("Начало веток, % длины"), true);
+}
 // TrunkPar //////////////////////////////////////////////////////////
 void TrunkPar::CreateUI(Shapes& shapes)
 {
@@ -32,16 +37,13 @@ void TreeGen::Init(Shapes& shapes)
 		PanelCollaps& panTrunk = form.shapes.Make<PanelCollaps>(label);
 		TrunkPar& param = aTrunkPar[lvl];
 		param.CreateUI(panTrunk.shapes);
+		if (lvl < lvlCount - 1)
+			param.branch.CreateUI(panTrunk.shapes);
 	}
 
 	form.shapes.Make<ValApproxBox>(
 		treeH,
 		_("Высота дерева, м"),
-		true);
-
-	form.shapes.Make<ValApproxBox>(
-		branchStart,
-		_("Начало веток, % длины"),
 		true);
 
 	form.shapes.Make<TextBox>(
@@ -227,7 +229,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, si
 	const Val trunkLen = modTrunk.len;
 
 	bool even;
-	Val x = trunkLen * branchStart.RandomVal(gen) / 100;
+	Val x = trunkLen * param.branch.start.RandomVal(gen) / 100;
 	while (x < trunkLen && modTrunk.GetD(x) > minDiameterBranchStart)
 	{
 		// Позиция и ориентация вдоль родительской ветви.
