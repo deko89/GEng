@@ -13,14 +13,17 @@ namespace GEng
 // BranchPar /////////////////////////////////////////////////////////
 void BranchPar::CreateUI(Shapes& shapes)
 {
-	shapes.Make<ValApproxBox>(start,	_("Начало веток, % длины"), true);
-	shapes.Make<ValApproxBox>(step,		_("Шаг между ветками, % длины"), true);
+	shapes.Make<ValApproxBox>(start,			_("Начало веток, % длины"), true);
+	shapes.Make<ValApproxBox>(step,				_("Шаг между ветками, % длины"), true);
+	shapes.Make<ValApproxBox>(angle,			_("Наклон ветки (вниз/вверх), °"), false);
+	shapes.Make<ValApproxBox>(deviationAngle,	_("Отклонение ветки от родителя, °"), true);
 }
 // TrunkPar //////////////////////////////////////////////////////////
 void TrunkPar::CreateUI(Shapes& shapes)
 {
 	shapes.Make<ValApproxBox>(bendAmp,	_("Амплитуда изгиба, % длины"), true);
 	shapes.Make<ValApproxBox>(bendRate,	_("Частота изгиба, вершин на 1 м"), true);
+	shapes.Make<ValApproxBox>(kD,		_("Диаметр ветки на 1 м длины, м"), true);
 }
 // TreeGen ///////////////////////////////////////////////////////////
 TreeGen treeGen;
@@ -45,21 +48,6 @@ void TreeGen::Init(Shapes& shapes)
 	form.shapes.Make<ValApproxBox>(
 		treeH,
 		_("Высота дерева, м"),
-		true);
-
-	form.shapes.Make<ValApproxBox>(
-		branchAngle,
-		_("Наклон ветки (вниз/вверх), °"),
-		false);
-
-	form.shapes.Make<ValApproxBox>(
-		branchDeviationAngle,
-		_("Отклонение ветки от родителя, °"),
-		true);
-
-	form.shapes.Make<ValApproxBox>(
-		branchKD,
-		_("Диаметр ветки на 1 м длины, м"),
 		true);
 
 	form.shapes.Make<NumNBox>(
@@ -117,7 +105,7 @@ void TreeGen::Generate()
 	tree = &models.Make<ModelTree>();
 	tree->seed = seed;
 	Orientation orient{{0,0,1}, {0,1,0}, {-1,0,0}};
-	MakeBranch(Pos(0,0,0), orient, treeH.RandomVal(gen), branchKD.RandomVal(gen));
+	MakeBranch(Pos(0,0,0), orient, treeH.RandomVal(gen));
 }
 
 Menu* TreeGen::CreateMenu()
@@ -153,7 +141,7 @@ Menu* TreeGen::CreateMenu()
 	return menu;
 }
 
-void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, size_t lvl)
+void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, size_t lvl)
 {
 	constexpr size_t minKeyPointCount = 3;
 	static_assert(minKeyPointCount > 1);
@@ -164,6 +152,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, si
 	const TrunkPar& param = aTrunkPar[lvl];
 	Val bendAmplitude = param.bendAmp.RandomVal(gen);
 	Val bendRate = param.bendRate.RandomVal(gen);
+	Val kD = param.kD.RandomVal(gen);
 
 	if (logLvl >= LogDebug)
 		std::cout	<< " pos: " << pos
@@ -228,13 +217,13 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, si
 		Orientation orient = splineTrunk.GetOrient();
 
 		// Направление подветки.
-		const Val dev = glm::radians(branchDeviationAngle.RandomVal(gen)); // Угол отклонения.
+		const Val dev = glm::radians(param.branch.deviationAngle.RandomVal(gen)); // Угол отклонения.
 		orient.Rotate(even? dev: -dev, Vec3(0,0,1));
-		orient.SetPitch( glm::radians(branchAngle.RandomVal(gen)) );
+		orient.SetPitch( glm::radians(param.branch.angle.RandomVal(gen)) );
 
 		const Val lenChild = ValApprox((trunkLen - x) * 0.75, Ratio{0.15}).RandomVal(gen);
 
-		MakeBranch(pos, orient, lenChild, kD, lvl + 1);
+		MakeBranch(pos, orient, lenChild, lvl + 1);
 
 		x += trunkLen * param.branch.step.RandomVal(gen) / 100;
 		even = !even;

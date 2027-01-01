@@ -15,8 +15,10 @@ namespace GEng
 /// Параметры веток.
 struct BranchPar
 {
-	ValApprox start{15, 5};			///< Начало подветок, % длины.
-	ValApprox step;					///< Шаг между подветками, % длины.
+	ValApprox start{15, 5};				///< Начало подветок, % длины.
+	ValApprox step;						///< Шаг между подветками, % длины.
+	ValApprox angle{21, 21};			///< Наклон подветки (вниз/вверх), °.
+	ValApprox deviationAngle{35, 19};	///< Отклонение подветки от родителя, °.
 	void CreateUI(Shapes& shapes);
 };
 
@@ -25,6 +27,7 @@ struct TrunkPar
 {
 	ValApprox bendAmp;				///< Амплитуда изгиба, % длины.
 	ValApprox bendRate;				///< Частота изгиба, вершин на 1 м.
+	ValApprox kD{ModelTrunk::kDDefault, Ratio{0.1}};	///< Коэффициент диаметра на 1 м длины.
 	BranchPar branch;				///< Параметры веток.
 	void CreateUI(Shapes& shapes);
 };
@@ -45,9 +48,6 @@ class TreeGen
 		{.bendAmp{2.7, 0.7}, .bendRate{2.7, 0.7}, .branch{.step{30, 15}}},
 		{.bendAmp{3.3, 0.8}, .bendRate{3.3, 0.8}},
 	}};
-	ValApprox branchAngle{21, 21};									///< Наклон ветки (вниз/вверх), °.
-	ValApprox branchDeviationAngle{35, 19};							///< Отклонение подветки от родителя, °.
-	ValApprox branchKD{ModelTrunk::kDDefault, Ratio{0.1}};			///< Коэффициент диаметра ветки на 1 м длины.
 	ValN seed = 0;	///< Зерно/ключ генерации.
 	static Menu* CreateMenu();
 	void Init(Shapes& shapes);
@@ -65,9 +65,8 @@ protected:
 	///	@param[in] pos - позиция начала.
 	///	@param[in] orient - ориентация.
 	///	@param[in] len - длина.
-	///	@param[in] kD - коэффициент диаметра на 1 м длины.
 	///	@param[in] lvl - уровень ветвления (0 ствол, lvlCount - 1 последний).
-	void MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, size_t lvl = 0);
+	void MakeBranch(Pos pos, const Orientation& orient, Val len, size_t lvl = 0);
 };
 
 TreeGen& GetTreeGen();
