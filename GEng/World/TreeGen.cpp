@@ -33,6 +33,15 @@ void TreeGen::Init(Shapes& shapes)
 {
 	Form& form = shapes.Make<Form>(_("Параметры"));
 
+	form.shapes.Make<ValApproxBox>(
+		treeH,
+		_("Высота дерева, м"),
+		true);
+
+	form.shapes.Make<NumNBox>(
+		seed,
+		_("Ключ генерации (зерно, seed)"));
+
 	for (size_t lvl = 0; lvl < lvlCount; ++lvl)
 	{
 		std::string label = (lvl == 0) ?
@@ -44,15 +53,6 @@ void TreeGen::Init(Shapes& shapes)
 		if (lvl < lvlCount - 1)
 			param.branch.CreateUI(panTrunk.shapes);
 	}
-
-	form.shapes.Make<ValApproxBox>(
-		treeH,
-		_("Высота дерева, м"),
-		true);
-
-	form.shapes.Make<NumNBox>(
-		seed,
-		_("Зерно/ключ генерации (seed)"));
 
 	Button& btn = form.shapes.Make<Button>(_("Создать"));
 	btn.action = [this]() {Generate();};

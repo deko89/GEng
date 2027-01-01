@@ -39,6 +39,7 @@ class TreeGen
 	static constexpr Val minDiameterBranchStart = 0.010;			///< Минимальный диаметр для начала подветок, м.
 	static constexpr size_t lvlCount = 6;							///< Количество уровней веток.
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
+	ValN seed = 0;	///< Зерно/ключ генерации.
 	std::array<TrunkPar, lvlCount> aTrunkPar						///< Параметры веток по уровням.
 	{{
 		{.bendAmp{1.0, 0.3}, .bendRate{1.0, 0.3}, .branch{.step{7, 3}}},
@@ -48,7 +49,6 @@ class TreeGen
 		{.bendAmp{2.7, 0.7}, .bendRate{2.7, 0.7}, .branch{.step{30, 15}}},
 		{.bendAmp{3.3, 0.8}, .bendRate{3.3, 0.8}},
 	}};
-	ValN seed = 0;	///< Зерно/ключ генерации.
 	static Menu* CreateMenu();
 	void Init(Shapes& shapes);
 	void Load();
