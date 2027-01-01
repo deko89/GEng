@@ -51,7 +51,9 @@ void TreeGen::Init(Shapes& shapes)
 		TrunkPar& param = aTrunkPar[lvl];
 		param.CreateUI(panTrunk.shapes);
 		if (lvl < lvlCount - 1)
+		{	panTrunk.shapes.Make<Separator>();
 			param.branch.CreateUI(panTrunk.shapes);
+		}
 	}
 
 	Button& btn = form.shapes.Make<Button>(_("Создать"));

@@ -24,6 +24,12 @@ class SameLine : public Shape
 	virtual void Draw() const override;
 };
 
+/// Разделитель.
+class Separator : public Shape
+{	public:
+	virtual void Draw() const override;
+};
+
 /// Линия.
 class Line : public Shape
 {	public:
