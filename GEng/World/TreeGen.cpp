@@ -14,6 +14,7 @@ namespace GEng
 void BranchPar::CreateUI(Shapes& shapes)
 {
 	shapes.Make<ValApproxBox>(start,	_("Начало веток, % длины"), true);
+	shapes.Make<ValApproxBox>(step,		_("Шаг между ветками, % длины"), true);
 }
 // TrunkPar //////////////////////////////////////////////////////////
 void TrunkPar::CreateUI(Shapes& shapes)
@@ -45,17 +46,6 @@ void TreeGen::Init(Shapes& shapes)
 		treeH,
 		_("Высота дерева, м"),
 		true);
-
-	form.shapes.Make<TextBox>(
-		_("Шаг между ветками и разброс (по уровням), %"));
-
-	ValApproxRow& row = form.shapes.Make<ValApproxRow>(
-		branchStep.data(),
-		branchStep.size());
-	row.w = 90;
-	row.space = 10;
-	row.min = 1;
-	row.max = 100;
 
 	form.shapes.Make<ValApproxBox>(
 		branchAngle,
@@ -246,7 +236,7 @@ void TreeGen::MakeBranch(Pos pos, const Orientation& orient, Val len, Val kD, si
 
 		MakeBranch(pos, orient, lenChild, kD, lvl + 1);
 
-		x += trunkLen * branchStep[lvl].RandomVal(gen) / 100;
+		x += trunkLen * param.branch.step.RandomVal(gen) / 100;
 		even = !even;
 	}
 }

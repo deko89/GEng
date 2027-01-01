@@ -16,6 +16,7 @@ namespace GEng
 struct BranchPar
 {
 	ValApprox start{15, 5};			///< Начало подветок, % длины.
+	ValApprox step;					///< Шаг между подветками, % длины.
 	void CreateUI(Shapes& shapes);
 };
 
@@ -37,17 +38,12 @@ class TreeGen
 	ValApprox treeH{10, Ratio{0.15}};								///< Высота дерева, м.
 	std::array<TrunkPar, lvlCount> aTrunkPar						///< Параметры веток по уровням.
 	{{
-		{.bendAmp{1.0, 0.3}, .bendRate{1.0, 0.3}},
-		{.bendAmp{1.3, 0.4}, .bendRate{1.3, 0.4}},
-		{.bendAmp{1.7, 0.5}, .bendRate{1.7, 0.5}},
-		{.bendAmp{2.1, 0.6}, .bendRate{2.1, 0.6}},
-		{.bendAmp{2.7, 0.7}, .bendRate{2.7, 0.7}},
+		{.bendAmp{1.0, 0.3}, .bendRate{1.0, 0.3}, .branch{.step{7, 3}}},
+		{.bendAmp{1.3, 0.4}, .bendRate{1.3, 0.4}, .branch{.step{12, 5}}},
+		{.bendAmp{1.7, 0.5}, .bendRate{1.7, 0.5}, .branch{.step{20, 10}}},
+		{.bendAmp{2.1, 0.6}, .bendRate{2.1, 0.6}, .branch{.step{25, 10}}},
+		{.bendAmp{2.7, 0.7}, .bendRate{2.7, 0.7}, .branch{.step{30, 15}}},
 		{.bendAmp{3.3, 0.8}, .bendRate{3.3, 0.8}},
-	}};
-	/// Шаг между подветками по уровням, %.
-	std::array<ValApprox, lvlCount> branchStep
-	{{
-		{7, 3}, {12, 5}, {20, 10}, {25, 10}, {30, 15}
 	}};
 	ValApprox branchAngle{21, 21};									///< Наклон ветки (вниз/вверх), °.
 	ValApprox branchDeviationAngle{35, 19};							///< Отклонение подветки от родителя, °.
