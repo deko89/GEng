@@ -23,7 +23,7 @@ void TrunkPar::CreateUI(Shapes& shapes)
 {
 	shapes.Make<ValApproxBox>(bendAmp,	_("Амплитуда изгиба, % длины"), true);
 	shapes.Make<ValApproxBox>(bendRate,	_("Частота изгиба, вершин на 1 м"), true);
-	shapes.Make<ValApproxBox>(kD,		_("Диаметр ветки на 1 м длины, м"), true);
+	shapes.Make<ValApproxBox>(kD,		_("Диаметр на 1 м длины, м"), true);
 }
 // TreeGen ///////////////////////////////////////////////////////////
 TreeGen treeGen;
